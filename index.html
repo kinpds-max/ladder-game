@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>하맘컨텐츠 - 프리미엄 사다리타기</title>
+    <meta name="description" content="하맘컨텐츠의 프리미엄 사다리타기 게임. 1660-1195 고객센터와 함께하는 신뢰받는 게임 서비스.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Background Elements -->
+        <div class="bg-circles">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+        </div>
+
+        <header class="header">
+            <div class="logo-container">
+                <span class="logo-text">하맘컨텐츠</span>
+                <span class="logo-sub">CONTENTS</span>
+                <span class="contact-info">📞 1660-1195</span>
+            </div>
+            <h1 class="main-title">사다리타기</h1>
+        </header>
+
+        <main class="game-area">
+            <!-- Setup Section -->
+            <section id="setup-section" class="setup-section">
+                <div class="glass-card">
+                    <div class="input-group">
+                        <label for="participant-count">참가 인원</label>
+                        <div class="count-selector">
+                            <button type="button" class="btn-count" id="count-minus">-</button>
+                            <input type="number" id="participant-count" value="4" min="2" max="12" readonly>
+                            <button type="button" class="btn-count" id="count-plus">+</button>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-start-setup" class="btn-primary">시작하기</button>
+                </div>
+            </section>
+
+            <!-- Participant Info Section (Initially Hidden) -->
+            <section id="entry-section" class="entry-section hidden">
+                <div class="glass-card full-width">
+                    <div class="entry-header">
+                        <h2>참가자 및 결과 입력</h2>
+                        <button type="button" id="btn-auto-fill" class="btn-secondary">자동 채우기</button>
+                    </div>
+                    <div id="entry-container" class="entry-container">
+                        <!-- Dynamic Input Rows -->
+                    </div>
+                    <div class="action-buttons">
+                        <button type="button" id="btn-back-setup" class="btn-text">뒤로</button>
+                        <button type="button" id="btn-generate-ladder" class="btn-primary">사다리 생성</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ladder Section (Initially Hidden) -->
+            <section id="ladder-section" class="ladder-section hidden">
+                <div class="ladder-canvas-container">
+                    <canvas id="ladder-canvas"></canvas>
+                    <div id="ladder-overlay" class="ladder-overlay">
+                        <!-- Dynamic Start Buttons/Names and End Points -->
+                    </div>
+                </div>
+                <div class="ladder-controls">
+                    <button type="button" id="btn-reset" class="btn-secondary">다시 시작</button>
+                    <button type="button" id="btn-show-all" class="btn-accent">전체 결과</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Result Modal -->
+        <div id="result-modal" class="modal hidden">
+            <div class="modal-content glass-card">
+                <h2 id="result-name">참가자</h2>
+                <div class="result-divider"></div>
+                <div class="result-value" id="result-value">당첨!</div>
+                <button type="button" id="btn-close-modal" class="btn-primary">확인</button>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>© 2026 하맘컨텐츠. 고객센터: 1660-1195</p>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
